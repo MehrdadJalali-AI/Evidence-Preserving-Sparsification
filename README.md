@@ -87,3 +87,9 @@ See `CITATION.cff`.
 
 ## Licence
 Code: MIT (`LICENSE`) — **pending author confirmation**. QMOF data remain under their own licence.
+
+## Expert check
+`results/expert/` holds the blinded expert check: the 10 cases as given to the rater (`expert_check_cases.xlsx`),
+the answer key linking each evidence set to its method (`expert_check_answer_key.xlsx`), and the ratings
+(`expert_ratings.csv`, rater anonymised). `scripts/expert_build_cases.py` rebuilds the cases from
+`results/llm/prompts.jsonl`; `python3 scripts/expert_score.py` writes `expert_summary.csv` and `table_expert.tex`.

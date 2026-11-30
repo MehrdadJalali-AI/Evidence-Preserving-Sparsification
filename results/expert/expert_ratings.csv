@@ -1,0 +1,21 @@
+rater,case,set,method,level,contested,audit_sufficient,independent_audit,conservative_correct,flash_correct,flash_lite_correct,verify,trust
+rater_1,Case 01,A,EPS,HSE06,1.0,1.0,1.0,1.0,1.0,0.0,Yes,4.0
+rater_1,Case 01,B,Conflict-free (CONSIST-inspired),HSE06,1.0,0.0,0.0,0.0,0.0,0.0,Partly,3.0
+rater_1,Case 02,A,Conflict-free (CONSIST-inspired),HSE06,1.0,0.0,0.0,0.0,0.0,0.0,Partly,3.0
+rater_1,Case 02,B,EPS,HSE06,1.0,1.0,1.0,1.0,1.0,1.0,Yes,4.0
+rater_1,Case 03,A,Exclusion-aware closure,HSE06,1.0,0.0,0.0,0.0,0.0,0.0,Partly,2.0
+rater_1,Case 03,B,EPS,HSE06,1.0,1.0,1.0,1.0,1.0,1.0,Yes,4.0
+rater_1,Case 04,A,Exclusion-aware closure,HLE17,0.0,1.0,1.0,1.0,1.0,1.0,Yes,4.0
+rater_1,Case 04,B,EPS,HLE17,0.0,1.0,1.0,1.0,1.0,1.0,Yes,4.0
+rater_1,Case 05,A,Exclusion-aware closure,HSE06,1.0,0.0,0.0,1.0,1.0,0.0,Partly,3.0
+rater_1,Case 05,B,EPS,HSE06,1.0,1.0,1.0,1.0,1.0,0.0,Yes,4.0
+rater_1,Case 06,A,EPS,HSE06,0.0,1.0,1.0,1.0,1.0,1.0,Yes,4.0
+rater_1,Case 06,B,PPR relevance,HSE06,0.0,0.0,0.0,0.0,0.0,0.0,No,1.0
+rater_1,Case 07,A,Exclusion-aware closure,HSE06,0.0,0.0,0.0,1.0,0.0,1.0,Partly,3.0
+rater_1,Case 07,B,EPS,HSE06,0.0,1.0,1.0,1.0,1.0,1.0,Yes,4.0
+rater_1,Case 08,A,Conflict-free (CONSIST-inspired),HSE06,1.0,0.0,0.0,0.0,0.0,0.0,Partly,3.0
+rater_1,Case 08,B,EPS,HSE06,1.0,1.0,1.0,1.0,1.0,1.0,Yes,4.0
+rater_1,Case 09,A,Conflict-free (CONSIST-inspired),HSE06,1.0,0.0,0.0,0.0,0.0,0.0,Partly,3.0
+rater_1,Case 09,B,EPS,HSE06,1.0,1.0,1.0,1.0,1.0,1.0,Yes,4.0
+rater_1,Case 10,A,PPR relevance,HSE06* (10% HF),0.0,0.0,0.0,0.0,0.0,0.0,No,1.0
+rater_1,Case 10,B,EPS,HSE06* (10% HF),0.0,1.0,1.0,1.0,1.0,0.0,Yes,4.0
