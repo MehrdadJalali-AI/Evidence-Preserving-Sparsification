@@ -1,0 +1,21 @@
+\begin{table*}[t]\centering\footnotesize
+\caption{LLM readers on retained subgraphs (100 queries per condition: all 52 queries with a contested reference and 48 others). Correct: answer and contested flags equal the reference, also split by contested-reference and other queries. Contest rep.: share of answered contested-reference queries where the contest is reported (-- if fewer than 10 such answers). Unacc.\ recall: share of truly unaccounted candidates that the model lists. Invalid ids: responses citing a node not in the prompt. Tokens: mean prompt tokens.}\label{tab:llm}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llcccccccc}\toprule
+Model & Condition & Correct & \multicolumn{2}{c}{Correct by query} & Abstain & Contest rep. & Unacc.\ recall & Invalid ids & Tokens\\
+ & & & contested & other & & & & & \\\midrule
+gemini-flash-latest & EPS @ 30\% & 0.97 & 0.96 & 0.98 & 0.00 & 0.96 & -- & 0.00 & 3417 \\
+ & EPS @ 20\% & 0.32 & 0.31 & 0.33 & 0.51 & 0.97 & 1.00 & 0.00 & 2728 \\
+ & Exclusion-aware closure @ 30\% + certificate & 0.31 & 0.02 & 0.62 & 0.68 & -- & 1.00 & 0.00 & 4278 \\
+ & Conflict-free (CONSIST-inspired) @ 30\% + certificate & 0.00 & 0.00 & 0.00 & 0.99 & -- & 1.00 & 0.00 & 2834 \\
+ & PPR relevance @ 30\% + certificate & 0.00 & 0.00 & 0.00 & 1.00 & -- & 1.00 & 0.00 & 4212 \\
+ & Full neighbourhood @ 100\% & 0.73 & 0.56 & 0.92 & 0.00 & 0.60 & -- & 0.00 & 13782 \\
+\midrule
+gemini-3.1-flash-lite & EPS @ 30\% & 0.71 & 0.50 & 0.94 & 0.00 & 0.63 & -- & 0.00 & 3417 \\
+ & EPS @ 20\% & 0.64 & 0.35 & 0.96 & 0.00 & 0.67 & 0.98 & 0.00 & 2728 \\
+ & Exclusion-aware closure @ 30\% + certificate & 0.38 & 0.10 & 0.69 & 0.02 & 0.63 & 1.00 & 0.00 & 4278 \\
+ & Conflict-free (CONSIST-inspired) @ 30\% + certificate & 0.47 & 0.00 & 0.98 & 0.02 & 0.00 & 1.00 & 0.00 & 2834 \\
+ & PPR relevance @ 30\% + certificate & 0.00 & 0.00 & 0.00 & 1.00 & -- & 0.99 & 0.00 & 4212 \\
+ & Full neighbourhood @ 100\% & 0.25 & 0.08 & 0.44 & 0.00 & 0.65 & -- & 0.00 & 13782 \\
+\bottomrule\end{tabular}}
+\end{table*}

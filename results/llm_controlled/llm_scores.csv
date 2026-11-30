@@ -1,0 +1,13 @@
+model,condition,n,correct,correct_con,correct_unc,abstain,contested,unacc_recall,unacc_prec,invalid_ids,parse_fail,tokens
+gemini-flash-latest,EPS @ 30%,100,0.97,0.9615384615384616,0.9791666666666666,0.0,0.9615384615384616,nan,nan,0.0,0.0,3417.0
+gemini-flash-latest,EPS @ 20%,100,0.32,0.3076923076923077,0.3333333333333333,0.51,0.967741935483871,1.0,0.9954999999999999,0.0,0.0,2727.75
+gemini-flash-latest,Exclusion-aware closure @ 30% + certificate,100,0.31,0.019230769230769232,0.625,0.68,nan,1.0,0.9927536231884058,0.0,0.0,4277.72
+gemini-flash-latest,Conflict-free (CONSIST-inspired) @ 30% + certificate,100,0.0,0.0,0.0,0.99,nan,1.0,1.0,0.0,0.0,2834.37
+gemini-flash-latest,PPR relevance @ 30% + certificate,100,0.0,0.0,0.0,1.0,nan,0.9969473684210526,0.9921140350877192,0.0,0.0,4212.1
+gemini-flash-latest,Full neighbourhood @ 100%,100,0.73,0.5576923076923077,0.9166666666666666,0.0,0.5961538461538461,nan,nan,0.0,0.0,13782.15
+gemini-3.1-flash-lite,EPS @ 30%,100,0.71,0.5,0.9375,0.0,0.6346153846153846,nan,0.0,0.0,0.0,3417.0
+gemini-3.1-flash-lite,EPS @ 20%,100,0.64,0.34615384615384615,0.9583333333333334,0.0,0.6730769230769231,0.9824880952380952,0.9682873009343598,0.0,0.0,2727.75
+gemini-3.1-flash-lite,Exclusion-aware closure @ 30% + certificate,100,0.38,0.09615384615384616,0.6875,0.02,0.6346153846153846,0.9975845410628018,0.9162192172906458,0.0,0.0,4277.72
+gemini-3.1-flash-lite,Conflict-free (CONSIST-inspired) @ 30% + certificate,100,0.47,0.0,0.9791666666666666,0.02,0.0,1.0,1.0,0.0,0.0,2834.37
+gemini-3.1-flash-lite,PPR relevance @ 30% + certificate,100,0.0,0.0,0.0,1.0,nan,0.9947368421052631,0.9975,0.0,0.0,4212.1
+gemini-3.1-flash-lite,Full neighbourhood @ 100%,100,0.25,0.07692307692307693,0.4375,0.0,0.6538461538461539,nan,0.0,0.0,0.0,13782.15
