@@ -2,6 +2,12 @@
 
 Usage:
     python scripts/llm_build_prompts.py configs/qmof_main.json results/llm/prompts.jsonl
+    python scripts/llm_build_prompts.py configs/qmof_main.json results/llm_controlled/prompts.jsonl controlled
+
+The "controlled" mode separates the subgraph from the certificate: EPS at 30% and 20% without
+its certificate, PPR, exclusion-aware closure and conflict-free at 30% each with a certificate
+of the same format (computed from the canonical units against the retained set), and the full
+query neighbourhood without a certificate. Same queries as the main LLM sample.
 
 Sample: every HSE06 query whose reference answer is contested, plus a fixed random sample of
 other queries (seeded), across seeds 1-3. Conditions: EPS at 30% and 20% (with its audit
@@ -99,7 +105,7 @@ Return ONLY a JSON object with keys:
   "evidence_nodes": list of node ids you relied on."""
 
 
-def main(cfg_path, out_path):
+def main(cfg_path, out_path, mode="main"):
     cfg = json.load(open(cfg_path))
     if sha256(cfg["data"]) != cfg["sha256"]:
         raise SystemExit("checksum mismatch")
@@ -119,14 +125,20 @@ def main(cfg_path, out_path):
             for q in contested + others[:N_OTHER]:
                 ref, units, N = refs[q["qid"]], audit_units(g, q), neighbourhood(g, q)
                 scores = _ppr_scores(g, q, N)
-                conds_ = [("EPS", 0.3, True), ("EPS", 0.2, True), ("PPR relevance", 0.3, False),
-                          ("Exclusion-aware closure", 0.3, False), ("Conflict-free (CONSIST-inspired)", 0.3, False)]
+                if mode == "controlled":
+                    conds_ = [("EPS", 0.3, False), ("EPS", 0.2, False), ("PPR relevance", 0.3, True),
+                              ("Exclusion-aware closure", 0.3, True), ("Conflict-free (CONSIST-inspired)", 0.3, True),
+                              ("Full neighbourhood", 1.0, False)]
+                else:
+                    conds_ = [("EPS", 0.3, True), ("EPS", 0.2, True), ("PPR relevance", 0.3, False),
+                              ("Exclusion-aware closure", 0.3, False), ("Conflict-free (CONSIST-inspired)", 0.3, False)]
                 for meth, frac, with_cert in conds_:
                     k = budget(q, N, frac)
                     S = {"EPS": lambda: eps(g, q, k, units=units),
                          "PPR relevance": lambda: ppr(g, q, N, k, scores),
                          "Exclusion-aware closure": lambda: exclusion_aware_closure(g, q, N, k, scores),
-                         "Conflict-free (CONSIST-inspired)": lambda: conflict_free(g, q, k, units=units)}[meth]()
+                         "Conflict-free (CONSIST-inspired)": lambda: conflict_free(g, q, k, units=units),
+                         "Full neighbourhood": lambda: set(N)}[meth]()
                     graph_txt, alias = serialise(g, S)
                     task, cands = question(q)
                     parts = [INSTRUCTIONS, f"QUESTION: {task}", f"CANDIDATES: {cands}", graph_txt]
@@ -137,7 +149,7 @@ def main(cfg_path, out_path):
                         (f"C:{m}:{q['cond']}" in g.ntype and documented_claim(g, f"C:{m}:{q['cond']}", S))
                         or documented_exclusion(g, m, q["cond"], S))]
                     res = ref["result"]
-                    rec = dict(id=f"s{seed}-q{q['qid']}-{meth.split()[0]}-{int(frac*100)}", seed=seed, qid=q["qid"],
+                    rec = dict(id=f"s{seed}-q{q['qid']}-{meth.split()[0]}-{int(frac*100)}" + ({"main": ""}.get(mode, "-cert" if with_cert else "-nocert")), seed=seed, qid=q["qid"],
                                op=q["op"], cond=q["cond"], method=meth, budget=frac, certificate=with_cert,
                                n_nodes=len(S), prompt="\n\n".join(parts),
                                ref_result=(sorted(res) if isinstance(res, frozenset) else res),
@@ -152,4 +164,4 @@ def main(cfg_path, out_path):
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:3])
+    main(*sys.argv[1:4])

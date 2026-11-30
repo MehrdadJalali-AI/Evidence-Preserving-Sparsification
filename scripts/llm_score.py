@@ -1,6 +1,7 @@
 """Score LLM-reader responses against the reference answers (standard library only).
 
     python3 scripts/llm_score.py            # reads results/llm/prompts.jsonl and responses_*.jsonl
+    python3 scripts/llm_score.py results/llm_controlled   # controlled runs (subgraph vs certificate)
 
 Writes results/llm/llm_scores.csv and results/llm/table_llm.tex. Per model and condition:
   correct      answer set AND contested set equal the reference (abstentions count as wrong)
@@ -10,10 +11,10 @@ Writes results/llm/llm_scores.csv and results/llm/table_llm.tex. Per model and c
   invalid_ids  share of responses citing a node id that is not in the prompt
   tokens       mean prompt tokens reported by the API
 """
-import csv, glob, json, os, re
+import csv, glob, json, os, re, sys
 from collections import defaultdict
 
-D = "results/llm"
+D = sys.argv[1] if len(sys.argv) > 1 else "results/llm"
 
 
 def parse(text):
@@ -85,7 +86,7 @@ def main():
         if per:
             with open(os.path.join(D, f"llm_per_prompt_{model}.csv"), "w", newline="") as fh:
                 w = csv.DictWriter(fh, fieldnames=list(per[0])); w.writeheader(); w.writerows(per)
-        order = ["EPS @ 30", "EPS @ 20", "Exclusion", "Conflict", "PPR"]
+        order = ["EPS @ 30", "EPS @ 20", "Exclusion", "Conflict", "PPR", "Full"]
         rank = lambda c: next((i for i, o in enumerate(order) if c.startswith(o)), len(order))
         for cond, s in sorted(acc.items(), key=lambda kv: (rank(kv[0]), kv[0])):
             mean = lambda k: (sum(s[k]) / len(s[k])) if s[k] else float("nan")
